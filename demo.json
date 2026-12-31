@@ -1,0 +1,36 @@
+{
+  "brand": "RetainIQ",
+  "icon": "\u25c8",
+  "industry": "SAAS & SUBSCRIPTION BUSINESSES",
+  "title": "AI Customer Churn & Retention Agent",
+  "accent": "#6244ad",
+  "tint": "#f0ebff",
+  "description": "Score fictional subscription accounts by modeled churn risk, explain the signals, and prepare retention actions for human review.",
+  "form_title": "Fictional customer cohort",
+  "form_subtitle": "Enter 1\u201320 CSV rows without headers: account ID, monthly recurring revenue (USD), recent 30-day sessions, prior 30-day sessions, inactive days, support tickets, failed payments, tenure months.",
+  "steps": [
+    [
+      "Read cohort",
+      "Validate fictional accounts"
+    ],
+    [
+      "Rank risk",
+      "Score and explain signals"
+    ],
+    [
+      "Prepare retention review",
+      "Record local review plan"
+    ]
+  ],
+  "fields": [
+    {
+      "name": "accounts",
+      "label": "Accounts \u00b7 ID, MRR, recent, prior, inactive, tickets, failed, tenure",
+      "type": "textarea",
+      "rows": 10
+    }
+  ],
+  "sample": {
+    "accounts": "DEMO-ACCT-101,249,4,28,23,5,2,3\nDEMO-ACCT-102,129,16,32,14,3,1,11\nDEMO-ACCT-103,499,35,32,1,0,0,28\nDEMO-ACCT-104,349,2,21,28,3,3,5\nDEMO-ACCT-105,89,14,16,3,1,0,7"
+  }
+}
