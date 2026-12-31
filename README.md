@@ -6,6 +6,22 @@ Score fictional subscription accounts by modeled churn risk, explain the signals
 
 **Interactive local AI case study** · Python · NumPy · FastAPI · SQLite · browser dashboard · no API key
 
+## Live application screenshots
+
+Captured from the running FastAPI dashboard in a real Chromium browser via the [successful GitHub Actions workflow](https://github.com/HardikPaghdar/ai-customer-churn-retention-agent/actions/runs/52907329651). All data is synthetic.
+
+### Workflow result
+
+![Actual dashboard after running the sample](docs/images/browser-workflow.png)
+
+### Human review recorded
+
+![Actual dashboard after confirmation](docs/images/browser-confirmed.png)
+
+[Mobile screenshot](docs/images/browser-mobile.png) · [API execution report](docs/images/workflow.png) · [API review report](docs/images/confirmed.png)
+
+The API reports are rendered from executed API responses rather than mock application screenshots.
+
 ## Case study
 A subscription business wants a transparent customer success queue that identifies fictional accounts with elevated modeled 30-day churn risk and proposes next actions before any outreach. The dashboard ranks accounts, highlights risk signals, groups by severity, and shows the monthly recurring revenue associated with high-scored accounts.
 
