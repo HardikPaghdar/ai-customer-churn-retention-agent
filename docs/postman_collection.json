@@ -1,0 +1,95 @@
+{
+  "info": {
+    "name": "AI Customer Churn & Retention Agent",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:8000"
+    },
+    {
+      "key": "runId",
+      "value": ""
+    }
+  ],
+  "item": [
+    {
+      "name": "Health",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/health",
+        "header": []
+      }
+    },
+    {
+      "name": "Configuration",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/config",
+        "header": []
+      }
+    },
+    {
+      "name": "Run sample",
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/api/runs",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"accounts\": \"DEMO-ACCT-101,249,4,28,23,5,2,3\\nDEMO-ACCT-102,129,16,32,14,3,1,11\\nDEMO-ACCT-103,499,35,32,1,0,0,28\\nDEMO-ACCT-104,349,2,21,28,3,3,5\\nDEMO-ACCT-105,89,14,16,3,1,0,7\"\n}"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "if (pm.response.code === 201) pm.collectionVariables.set(\"runId\", pm.response.json().id);"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "History",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/runs",
+        "header": []
+      }
+    },
+    {
+      "name": "Record review",
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/api/runs/{{runId}}/action",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"action\": \"Record retention review plan\"\n}"
+        }
+      }
+    },
+    {
+      "name": "Export run",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/runs/{{runId}}/download",
+        "header": []
+      }
+    }
+  ]
+}
